@@ -1,0 +1,218 @@
+<div class="container-fluid p-4 dashboard-enterprise">
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="header-titles d-flex align-items-center gap-3">
+      <div>
+        <h2 class="h3 fw-bold text-dark mb-1">Company Management</h2>
+        <p class="text-muted small mb-0">Manage all registered enterprise companies</p>
+      </div>
+    </div>
+    <button (click)="openModal()" class="btn btn-primary shadow-sm d-flex align-items-center gap-2 px-4 rounded-3">
+      <span class="material-icons" style="font-size: 20px;">add</span> 
+      <span class="btn-text">Add Company</span>
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger rounded-3 shadow-sm mb-4">{{ error }}</div>
+
+  <!-- Metrics Grid -->
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="premium-card p-3 d-flex align-items-center gap-3 h-100" style="margin-bottom: 0;">
+        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(79, 70, 229, 0.1); color: var(--primary-color);">
+          <span class="material-icons">domain</span>
+        </div>
+        <div>
+          <p class="text-muted small mb-1 fw-medium">Total Companies</p>
+          <h3 class="mb-0 fw-bold">{{ totalCompanies }}</h3>
+          <span class="text-muted" style="font-size: 0.75rem;">Registered companies</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="premium-card p-3 d-flex align-items-center gap-3 h-100" style="margin-bottom: 0;">
+        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(16, 185, 129, 0.1); color: var(--success);">
+          <span class="material-icons">check_circle_outline</span>
+        </div>
+        <div>
+          <p class="text-muted small mb-1 fw-medium">Active Companies</p>
+          <h3 class="mb-0 fw-bold">{{ activeCompanies }}</h3>
+          <span class="text-muted" style="font-size: 0.75rem;">Currently active</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="premium-card p-3 d-flex align-items-center gap-3 h-100" style="margin-bottom: 0;">
+        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+          <span class="material-icons">domain_disabled</span>
+        </div>
+        <div>
+          <p class="text-muted small mb-1 fw-medium">Inactive Companies</p>
+          <h3 class="mb-0 fw-bold">{{ inactiveCompanies }}</h3>
+          <span class="text-muted" style="font-size: 0.75rem;">Currently inactive</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="premium-card p-3 d-flex align-items-center gap-3 h-100" style="margin-bottom: 0;">
+        <div class="icon-box rounded-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(14, 165, 233, 0.1); color: var(--secondary-color);">
+          <span class="material-icons">groups</span>
+        </div>
+        <div>
+          <p class="text-muted small mb-1 fw-medium">Total Employees</p>
+          <h3 class="mb-0 fw-bold">{{ totalEmployees }}</h3>
+          <span class="text-muted" style="font-size: 0.75rem;">Across all companies</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Table Card -->
+  <div class="premium-card p-0 overflow-hidden">
+    <!-- Card Header / Toolbar -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center p-4 border-bottom">
+      <div class="d-flex align-items-center gap-3 mb-3 mb-md-0">
+        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(79, 70, 229, 0.1); color: var(--primary-color);">
+          <span class="material-icons">domain</span>
+        </div>
+        <div>
+          <h5 class="mb-0 fw-bold">Companies List</h5>
+          <p class="text-muted small mb-0">View and manage all your enterprise companies</p>
+        </div>
+      </div>
+      
+      <div class="d-flex gap-3 align-items-center w-100-mobile">
+        <div class="search-box position-relative w-100-mobile">
+          <span class="material-icons position-absolute text-muted" style="top: 50%; left: 12px; transform: translateY(-50%); font-size: 20px;">search</span>
+          <input type="text" class="form-control rounded-pill ps-5 pe-4 w-100" placeholder="Search companies..." [(ngModel)]="searchQuery" style="background: #f8fafc; border: 1px solid var(--border-color); min-width: 240px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 custom-table mobile-card-table">
+        <thead class="bg-light">
+          <tr>
+            <th class="py-3 px-4 text-muted small fw-bold text-uppercase border-bottom-0">Company Name</th>
+            <th class="py-3 px-4 text-muted small fw-bold text-uppercase border-bottom-0">Email</th>
+            <th class="py-3 px-4 text-muted small fw-bold text-uppercase border-bottom-0">Phone</th>
+            <th class="py-3 px-4 text-muted small fw-bold text-uppercase border-bottom-0">Status</th>
+            <th class="py-3 px-4 text-muted small fw-bold text-uppercase border-bottom-0">Added On</th>
+            <th class="py-3 px-4 text-muted small fw-bold text-uppercase border-bottom-0 text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="6" class="py-5 text-center text-secondary">
+              <div class="spinner-border spinner-border-sm me-2" role="status"></div> Loading companies...
+            </td>
+          </tr>
+          <tr *ngIf="!loading && filteredCompanies.length === 0">
+            <td colspan="6" class="py-5 text-center text-secondary">No companies found.</td>
+          </tr>
+          <tr *ngFor="let company of filteredCompanies">
+            <td class="py-3 px-4" data-label="Company Name">
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar rounded-3 d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; background: rgba(79, 70, 229, 0.1); color: var(--primary-color);">
+                  {{ getInitials(company.name) }}
+                </div>
+                <span class="fw-semibold text-dark">{{ company.name }}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-muted" data-label="Email">{{ company.email }}</td>
+            <td class="py-3 px-4 text-muted" data-label="Phone">
+              <div class="d-flex align-items-center gap-2">
+                <span class="material-icons" style="font-size: 16px; color: #a1a1aa;">phone</span>
+                {{ company.phone || 'N/A' }}
+              </div>
+            </td>
+            <td class="py-3 px-4" data-label="Status">
+              <div class="badge-status d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill" 
+                   [ngStyle]="{'background': company.status === 'active' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)', 'color': company.status === 'active' ? 'var(--success)' : 'var(--danger)'}">
+                <span class="dot rounded-circle" [ngStyle]="{'background': company.status === 'active' ? 'var(--success)' : 'var(--danger)'}" style="width: 6px; height: 6px;"></span>
+                <span class="fw-medium small">{{ company.status === 'active' ? 'Active' : 'Inactive' }}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-muted" data-label="Added On">
+              <div class="d-flex align-items-center gap-2">
+                <span class="material-icons" style="font-size: 16px; color: #a1a1aa;">calendar_today</span>
+                <div>
+                  <div class="small fw-medium text-dark">26 Aug 2026</div>
+                  <div style="font-size: 0.7rem;">10:45 AM</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-center" data-label="Actions">
+              <div class="d-flex justify-content-center gap-2">
+                <button (click)="editCompany(company)" class="action-btn btn p-2 rounded-3 d-flex align-items-center justify-content-center border-0 shadow-sm" style="background: rgba(79, 70, 229, 0.08); color: var(--primary-color);">
+                  <span class="material-icons" style="font-size: 18px;">edit</span>
+                </button>
+                <button (click)="deleteCompany(company.id!)" class="action-btn btn p-2 rounded-3 d-flex align-items-center justify-content-center border-0 shadow-sm" style="background: rgba(239, 68, 68, 0.08); color: var(--danger);">
+                  <span class="material-icons" style="font-size: 18px;">delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Pagination Footer -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center p-3 border-top bg-light">
+      <span class="text-muted small">Showing 1 to {{ filteredCompanies.length }} of {{ companies.length }} companies</span>
+      <div class="d-flex align-items-center gap-3 mt-3 mt-md-0">
+        <select class="form-select form-select-sm rounded-pill" style="width: auto;">
+          <option>10 per page</option>
+          <option>25 per page</option>
+        </select>
+        <div class="btn-group shadow-sm rounded-pill overflow-hidden">
+          <button class="btn btn-sm btn-white border"><span class="material-icons" style="font-size: 16px;">chevron_left</span></button>
+          <button class="btn btn-sm btn-primary border-primary">1</button>
+          <button class="btn btn-sm btn-white border"><span class="material-icons" style="font-size: 16px;">chevron_right</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div *ngIf="showModal" class="modal fade show d-block" tabindex="-1" style="background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: var(--radius-xl);">
+        <div class="modal-header border-bottom-0 pb-0 pt-4 px-4">
+          <h5 class="modal-title fw-bold text-dark">{{ isEditMode ? 'Edit Company' : 'Add New Company' }}</h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label class="form-label text-secondary small fw-bold mb-1">Company Name</label>
+            <input type="text" [(ngModel)]="newCompany.name" class="form-control form-control-lg bg-light rounded-3 border-0" placeholder="e.g. Acme Corp">
+          </div>
+          <div class="mb-3">
+            <label class="form-label text-secondary small fw-bold mb-1">Email</label>
+            <input type="email" [(ngModel)]="newCompany.email" class="form-control form-control-lg bg-light rounded-3 border-0" placeholder="admin@acme.com">
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label text-secondary small fw-bold mb-1">Phone</label>
+              <input type="text" [(ngModel)]="newCompany.phone" class="form-control form-control-lg bg-light rounded-3 border-0" placeholder="+1 234 567 890">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label text-secondary small fw-bold mb-1">Status</label>
+              <select [(ngModel)]="newCompany.status" class="form-select form-select-lg bg-light rounded-3 border-0">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top-0 pt-0 pb-4 px-4">
+          <button type="button" class="btn text-muted fw-medium" (click)="closeModal()">Cancel</button>
+          <button type="button" class="btn btn-primary px-4 rounded-3 shadow-sm" (click)="saveCompany()">
+            {{ isEditMode ? 'Save Changes' : 'Create Company' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

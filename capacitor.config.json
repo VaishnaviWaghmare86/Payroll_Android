@@ -1,0 +1,18 @@
+{
+  "appId": "com.technobuzz.payroll",
+  "appName": "Enterprise Payroll",
+  "webDir": "dist/Payroll-System/browser",
+  "server": {
+    "url": "https://payroll.technobuzzsystems.com",
+    "cleartext": true,
+    "allowNavigation": [
+      "payroll.technobuzzsystems.com",
+      "*.technobuzzsystems.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
